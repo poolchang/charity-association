@@ -1,10 +1,11 @@
 import { useState } from "react";
 import * as XLSX from "xlsx";
-import { Download, CheckCircle, Clock, Filter } from "lucide-react";
+import { Download, CheckCircle, Clock, Filter, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { AdminLayout } from "@/components/AdminLayout";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
@@ -15,9 +16,15 @@ export default function AdminDonations() {
   const { data: projects = [] } = trpc.fundraising.listAll.useQuery();
   const [filterProject, setFilterProject] = useState<string>("all");
   const [filterStatus, setFilterStatus] = useState<string>("all");
+  const [deleteId, setDeleteId] = useState<number | null>(null);
 
   const confirmMutation = trpc.donations.confirm.useMutation({
     onSuccess: () => { toast.success("已確認入帳"); utils.donations.listAll.invalidate(); },
+    onError: e => toast.error(e.message),
+  });
+
+  const deleteMutation = trpc.donations.delete.useMutation({
+    onSuccess: () => { toast.success("已刪除捐款記錄"); setDeleteId(null); utils.donations.listAll.invalidate(); },
     onError: e => toast.error(e.message),
   });
 
@@ -137,21 +144,31 @@ export default function AdminDonations() {
                         <td className="py-3 pr-4 text-muted-foreground max-w-[120px] truncate">{project?.title || "-"}</td>
                         <td className="py-3 pr-4 text-muted-foreground">{new Date(d.createdAt).toLocaleDateString("zh-TW")}</td>
                         <td className="py-3">
-                          {d.status === "confirmed" ? (
-                            <Badge variant="default" className="gap-1 bg-green-100 text-green-700 hover:bg-green-100">
-                              <CheckCircle className="w-3 h-3" /> 已確認
-                            </Badge>
-                          ) : (
+                          <div className="flex items-center gap-2">
+                            {d.status === "confirmed" ? (
+                              <Badge variant="default" className="gap-1 bg-green-100 text-green-700 hover:bg-green-100">
+                                <CheckCircle className="w-3 h-3" /> 已確認
+                              </Badge>
+                            ) : (
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                className="gap-1 h-7 text-xs border-orange-300 text-orange-600 hover:bg-orange-50"
+                                onClick={() => confirmMutation.mutate({ id: d.id })}
+                                disabled={confirmMutation.isPending}
+                              >
+                                <Clock className="w-3 h-3" /> 確認入帳
+                              </Button>
+                            )}
                             <Button
                               size="sm"
-                              variant="outline"
-                              className="gap-1 h-7 text-xs border-orange-300 text-orange-600 hover:bg-orange-50"
-                              onClick={() => confirmMutation.mutate({ id: d.id })}
-                              disabled={confirmMutation.isPending}
+                              className="gap-1 h-7 text-xs bg-red-100 text-red-700 hover:bg-red-200 border border-red-300"
+                              onClick={() => setDeleteId(d.id)}
+                              disabled={deleteMutation.isPending}
                             >
-                              <Clock className="w-3 h-3" /> 確認入帳
+                              <Trash2 className="w-3 h-3" /> 刪除
                             </Button>
-                          )}
+                          </div>
                         </td>
                       </tr>
                     );
@@ -162,6 +179,30 @@ export default function AdminDonations() {
           )}
         </CardContent>
       </Card>
+
+      {/* Delete Confirmation Dialog */}
+      <AlertDialog open={deleteId !== null} onOpenChange={(open) => !open && setDeleteId(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>確認刪除捐款記錄</AlertDialogTitle>
+            <AlertDialogDescription>
+              您確定要刪除這筆捐款記錄嗎？此操作無法復原。
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <div className="flex gap-3 justify-end">
+            <AlertDialogCancel>取消</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-red-600 hover:bg-red-700"
+              onClick={() => {
+                if (deleteId) deleteMutation.mutate({ id: deleteId });
+              }}
+              disabled={deleteMutation.isPending}
+            >
+              {deleteMutation.isPending ? "刪除中..." : "確認刪除"}
+            </AlertDialogAction>
+          </div>
+        </AlertDialogContent>
+      </AlertDialog>
     </AdminLayout>
   );
 }

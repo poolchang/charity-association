@@ -316,6 +316,22 @@ export async function confirmDonation(id: number) {
   }
 }
 
+export async function deleteDonation(id: number) {
+  const db = await getDb();
+  if (!db) return;
+  const donation = await db.select().from(donations).where(eq(donations.id, id)).limit(1);
+  if (!donation[0]) return;
+  // If donation was confirmed, subtract from project collected amount
+  if (donation[0].status === 'confirmed') {
+    const project = await getProjectById(donation[0].projectId);
+    if (project) {
+      const newAmount = Math.max(0, parseFloat(project.collectedAmount) - parseFloat(donation[0].amount)).toFixed(2);
+      await updateProject(donation[0].projectId, { collectedAmount: newAmount });
+    }
+  }
+  await db.delete(donations).where(eq(donations.id, id));
+}
+
 // ─── Contact Categories ───────────────────────────────────────────────────────
 
 export async function getActiveContactCategories() {

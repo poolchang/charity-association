@@ -522,6 +522,13 @@ export const appRouter = router({
         await db.confirmDonation(input.id);
         return { success: true };
       }),
+
+    delete: adminProcedure
+      .input(z.object({ id: z.number() }))
+      .mutation(async ({ input }) => {
+        await db.deleteDonation(input.id);
+        return { success: true };
+      }),
   }),
 
   // ─── Contact ──────────────────────────────────────────────────────────────────

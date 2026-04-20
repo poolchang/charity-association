@@ -1,5 +1,20 @@
 {
   "version": "7",
   "dialect": "mysql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1776655463329,
+      "tag": "0000_mute_supreme_intelligence",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1776655595410,
+      "tag": "0001_workable_randall_flagg",
+      "breakpoints": true
+    }
+  ]
 }

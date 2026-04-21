@@ -7,7 +7,7 @@ const navItems = [
   { label: "首頁", href: "/" },
   { label: "關於協會", href: "/about" },
   { label: "活動與消息", href: "/news" },
-  { label: "募款專案", href: "/fundraising" },
+  { label: "最新募款", href: "/fundraising" },
   { label: "聯絡我們", href: "/contact" },
 ];
 
@@ -50,25 +50,31 @@ export function FrontLayout({ children }: { children: React.ReactNode }) {
             : "bg-white shadow-sm"
         }`}
       >
-        <div className="container py-3">
+        <div className="container max-w-6xl">
           <div className="flex items-center justify-between min-h-24 md:min-h-28">
-            {/* Logo */}
-            <Link href="/" className="flex items-center gap-3 group">
+            {/* Logo & Organization Name */}
+            <Link href="/" className="flex items-center gap-3 group flex-shrink-0">
               {logoUrl ? (
-                <img
-                  src={logoUrl}
-                  alt={siteName}
-                  style={{ width: `${logoWidth}px`, height: `${logoHeight}px`, objectFit: "contain" }}
-                  className="transition-opacity group-hover:opacity-80"
-                />
+                <div className="flex items-center gap-3">
+                  <img
+                    src={logoUrl}
+                    alt={siteName}
+                    style={{ width: `${logoWidth}px`, height: `${logoHeight}px`, objectFit: "contain" }}
+                    className="transition-opacity group-hover:opacity-80"
+                  />
+                  <div className="hidden sm:flex flex-col">
+                    <div className="text-sm font-bold text-primary leading-tight">社團法人</div>
+                    <div className="text-sm font-bold text-primary leading-tight">中華唯心慈善關懷協會</div>
+                  </div>
+                </div>
               ) : (
                 <div className="flex items-center gap-2">
                   <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
                     <Heart className="w-5 h-5 text-primary-foreground" />
                   </div>
                   <div className="hidden sm:block">
-                    <div className="text-sm font-bold text-primary leading-tight">中華唯心</div>
-                    <div className="text-xs text-muted-foreground leading-tight">慈善關懷協會</div>
+                    <div className="text-sm font-bold text-primary leading-tight">社團法人</div>
+                    <div className="text-sm font-bold text-primary leading-tight">中華唯心慈善關懷協會</div>
                   </div>
                 </div>
               )}

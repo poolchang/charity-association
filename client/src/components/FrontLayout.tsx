@@ -50,8 +50,8 @@ export function FrontLayout({ children }: { children: React.ReactNode }) {
             : "bg-white shadow-sm"
         }`}
       >
-        <div className="container">
-          <div className="flex items-center justify-between h-16 md:h-20">
+        <div className="container py-3">
+          <div className="flex items-center justify-between min-h-24 md:min-h-28">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3 group">
               {logoUrl ? (

@@ -206,7 +206,7 @@ export default function FundraisingList() {
     <FrontLayout>
       <div className="bg-gradient-to-br from-primary/10 via-accent/30 to-secondary/20 py-12">
         <div className="container text-center">
-          <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3">最新募款專案</h1>
+          <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3">募款專案</h1>
           <div className="w-16 h-1 bg-primary rounded-full mx-auto" />
         </div>
       </div>

@@ -29,7 +29,7 @@ function BannerCarousel() {
           <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
             <Heart className="w-8 h-8 text-primary" />
           </div>
-          <h1 className="text-2xl md:text-4xl font-bold text-primary mb-3">中華唯心慈善關懷協會</h1>
+          <h1 className="text-2xl md:text-4xl font-bold text-primary mb-3">社團法人中華唯心慈善關懷協會</h1>
           <p className="text-muted-foreground text-sm md:text-base max-w-md mx-auto">
             傳遞愛與希望，關懷每一個需要幫助的生命
           </p>

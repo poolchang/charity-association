@@ -7,7 +7,7 @@ const navItems = [
   { label: "首頁", href: "/" },
   { label: "關於協會", href: "/about" },
   { label: "活動與消息", href: "/news" },
-  { label: "最新募款", href: "/fundraising" },
+  { label: "募款專案", href: "/fundraising" },
   { label: "聯絡我們", href: "/contact" },
 ];
 
